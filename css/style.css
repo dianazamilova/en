@@ -199,7 +199,7 @@ p, h1 { margin: 0; }
 .contact__group { position: absolute; left: calc(50% + (402 - 960) * var(--g)); top: calc(50% + (364 - 540) * var(--g)); width: calc(1122 * var(--g)); height: calc(320 * var(--g)); }
 .contact__title { margin: 0; font-weight: 600; text-transform: uppercase; color: var(--ink); }
 .contact__line { position: absolute; display: block; white-space: nowrap; font-size: calc(129.906 * var(--g)); line-height: normal; letter-spacing: 0; }
-.contact__line--1 { left: calc(-5 * var(--g)); top: calc(19.6 * var(--g)); }
+.contact__line--1 { left: calc(180 * var(--g)); top: calc(19.6 * var(--g)); }
 .contact__line--2 { left: calc(355.5 * var(--g)); top: calc(176.4 * var(--g)); letter-spacing: -.006em; }
 .contact__link { position: absolute; display: block; }
 .contact__link img { display: block; width: 100%; height: auto; }
