@@ -1,0 +1,358 @@
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #141414;
+  --muted: #cbcbcb;
+  /* 1 «u» = 1px макета: десктоп 1920px, мобильный 393px */
+  --uw: calc(100vw / 1920);
+  --uh: calc(100svh / 1080);
+  --u: min(var(--uw), var(--uh));                          /* подписи, ссылки */
+  --s: min(var(--uw), calc((var(--uw) + var(--uh)) / 2));  /* заголовок и описание: на низких экранах чуть крупнее */
+  --b: min(var(--s), calc(var(--uh) * 1.1));               /* бейдж: крупнее, но целиком в экране */
+}
+@media (max-width: 599px) { :root { --u: calc(100vw / 393); } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scrollbar-gutter: stable; }   /* место под полосу прокрутки занято всегда: после экрана загрузки фон не сдвигается */
+body { font-family: "Inter", Arial, sans-serif; font-weight: 500; color: var(--ink); background: #fff; overflow-x: hidden; }
+p, h1 { margin: 0; }
+
+/* Фон в клеточку: закреплён при прокрутке */
+.page-bg { position: fixed; inset: 0; z-index: -1; background: #fff url("../assets/img/bg-desktop.jpg") center / cover no-repeat; }
+@media (max-width: 599px) { .page-bg { background-image: url("../assets/img/bg-mobile.jpg"); } }
+
+/* ===== Блок 1: Hero ===== */
+/* Десктоп: блок занимает весь экран. Боковые, верхние и нижние отступы фиксированные (px),
+   а описание и бейдж стоят в долях экрана и масштабируются вместе с ним. */
+.hero { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+.hero > * { position: absolute; white-space: nowrap; }
+
+.hero__label, .hero__contact { top: 40px; font-size: calc(18 * var(--u)); letter-spacing: -.04em; text-transform: uppercase; }
+.hero__label { left: 40px; color: var(--muted); }
+.hero__contact { right: 40px; color: var(--ink); text-decoration: underline; text-underline-position: from-font; text-decoration-skip-ink: none; text-align: right; }
+
+.hero__title { font-size: calc(129.906 * var(--s)); letter-spacing: -.07em; font-weight: 500; }
+.hero__title-line { position: absolute; left: 40px; }
+.hero__title-line--1 { top: calc(153 * var(--s)); }
+.hero__title-line--2 { top: calc(274 * var(--s)); }
+
+/* бейдж привязан к верхнему краю: лента всегда уходит за край экрана */
+.hero__badge-wrap { left: 77.07vw; top: calc(-81 * var(--b)); width: calc(801.532 * var(--b)); height: calc(1141.296 * var(--b)); transform: translateX(-50%); display: flex; align-items: center; justify-content: center; }
+.hero__badge { flex: none; width: calc(690.5 * var(--b)); height: calc(1073.5 * var(--b)); transform: rotate(6.15deg); }
+
+.hero__about { left: calc(478 * var(--s)); top: max(47.04%, calc(446 * var(--s))); width: calc(578 * var(--s)); height: calc(331 * var(--s)); }
+
+.hero__years { left: 40px; bottom: 26px; font-size: calc(60 * var(--u)); letter-spacing: -.07em; color: var(--muted); line-height: normal; }
+.hero__arrow { right: 40px; bottom: 40px; width: calc(21.36 * var(--u)); height: calc(21.36 * var(--u)); }
+
+/* ===== Планшет в вертикальном положении (600 px и шире) =====
+   Макета нет, поэтому это моё решение: собрано на основе мобильного макета,
+   «холст» 768×1024, масштабируется по ширине и высоте экрана. */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  :root { --t: min(calc(100vw / 768), calc(100svh / 1024)); }
+  .hero__label, .hero__contact { top: 32px; font-size: calc(16 * var(--t)); }
+  .hero__label { left: 32px; }
+  .hero__contact { right: 32px; }
+  .hero__title { font-size: calc(82 * var(--t)); }
+  .hero__title-line { left: 32px; }
+  .hero__title-line--1 { top: 45.8svh; }
+  .hero__title-line--2 { top: calc(45.8svh + 76.5 * var(--t)); }
+  .hero__badge-wrap { left: 53.1vw; top: calc(-121 * var(--t)); width: calc(464 * var(--t)); height: calc(661 * var(--t)); transform: translateX(-50%); }
+  .hero__badge { width: calc(400 * var(--t)); height: calc(621 * var(--t)); }
+  .hero__about { left: 32px; top: 64.2%; width: calc(494 * var(--t)); height: calc(283 * var(--t)); }
+  .hero__years { left: 32px; bottom: 26px; font-size: calc(36 * var(--t)); }
+  .hero__arrow { right: 32px; bottom: 32px; width: calc(20 * var(--t)); height: calc(20 * var(--t)); }
+}
+
+@media (max-width: 599px) {
+  .hero { height: calc(899 * var(--u)); }
+  .hero__label, .hero__contact { top: calc(16 * var(--u)); font-size: calc(14 * var(--u)); white-space: normal; width: calc(var(--w) * var(--u)); }
+  .hero__label { left: calc(16 * var(--u)); --w: 99; }
+  .hero__contact { right: calc(16 * var(--u)); --w: 88; }
+  .hero__title { font-size: calc(51.339 * var(--u)); }
+  .hero__title-line { left: calc(18 * var(--u)); }
+  .hero__title-line--1 { top: calc(463 * var(--u)); }
+  .hero__title-line--2 { top: calc(510.82 * var(--u)); }
+  .hero__badge-wrap { transform: none; left: calc(7 * var(--u)); top: calc(-105 * var(--u)); width: calc(403.459 * var(--u)); height: calc(574.482 * var(--u)); }
+  .hero__badge { width: calc(347.57 * var(--u)); height: calc(540.356 * var(--u)); }
+  .hero__about { left: calc(13 * var(--u)); top: calc(597 * var(--u)); width: calc(353 * var(--u)); height: calc(202 * var(--u)); }
+  .hero__years { left: calc(19 * var(--u)); top: calc(857 * var(--u)); bottom: auto; font-size: calc(24 * var(--u)); }
+  .hero__arrow { left: calc(359 * var(--u)); right: auto; bottom: auto; top: calc(867 * var(--u)); width: calc(13.36 * var(--u)); height: calc(13.36 * var(--u)); }
+}
+
+/* ===== Блок 2: Галерея веб-проектов ===== */
+/* Полоса картинок шире экрана: видна часть, остальное обрезается краем (дальше она будет прокручиваться).
+   Размеры и позиции из макета: x, ширина, высота и сдвиг центра от середины блока (в px макета). */
+.gallery { --g: calc(100vw / 1920); position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+.gallery__track { list-style: none; margin: 0; padding: 0; }
+.gallery__item { position: absolute; left: calc(var(--x) * var(--g)); width: calc(var(--w) * var(--g)); height: calc(var(--h) * var(--g));
+  top: calc(50% + (var(--dy) - var(--h) / 2) * var(--g)); overflow: hidden; }
+.gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery__item--04 { --x: -616;  --w: 445; --h: 391; --dy: .5; }
+.gallery__item--03 { --x: -151;  --w: 381; --h: 298; --dy: 47; }
+.gallery__item--05 { --x: 250;   --w: 445; --h: 391; --dy: .5; }
+.gallery__item--01 { --x: 715;   --w: 385; --h: 299; --dy: 46.5; }
+.gallery__item--project-asset { --x: 1120; --w: 578; --h: 391; --dy: .5; }
+.gallery__item--02 { --x: 1718;  --w: 318; --h: 316; --dy: 38; }
+.gallery__item--06 { --x: 2056;  --w: 445; --h: 391; --dy: .5; }
+
+/* Мобильный макет (393 px) */
+@media (max-width: 599px) {
+  .gallery { --g: calc(100vw / 393); }
+  .gallery__item--04 { --x: -319;    --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery__item--03 { --x: -133.48; --w: 152.01;  --h: 118.895; --dy: 18.55; }
+  .gallery__item--05 { --x: 26.51;   --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery__item--01 { --x: 212.04;  --w: 153.606; --h: 119.294; --dy: 18.35; }
+  .gallery__item--project-asset { --x: 373.62; --w: 230.609; --h: 156; --dy: 0; }
+  .gallery__item--02 { --x: 612.21;  --w: 126.875; --h: 126.077; --dy: 14.96; }
+  .gallery__item--06 { --x: 747.07;  --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery--v .gallery__item { left: calc(var(--mx) * var(--g)); width: calc(var(--mw) * var(--g)); height: calc(var(--mh) * var(--g)); top: calc(50% + (var(--mdy) - var(--mh) / 2) * var(--g)); }
+}
+/* Планшет вертикально: макета нет, берём мобильную раскладку, масштаб по ширине экрана */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .gallery { --g: calc(100vw / 393); }
+  .gallery__item--04 { --x: -319;    --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery__item--03 { --x: -133.48; --w: 152.01;  --h: 118.895; --dy: 18.55; }
+  .gallery__item--05 { --x: 26.51;   --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery__item--01 { --x: 212.04;  --w: 153.606; --h: 119.294; --dy: 18.35; }
+  .gallery__item--project-asset { --x: 373.62; --w: 230.609; --h: 156; --dy: 0; }
+  .gallery__item--02 { --x: 612.21;  --w: 126.875; --h: 126.077; --dy: 14.96; }
+  .gallery__item--06 { --x: 747.07;  --w: 177.545; --h: 156;     --dy: 0; }
+  .gallery--v .gallery__item { left: calc(var(--mx) * var(--g)); width: calc(var(--mw) * var(--g)); height: calc(var(--mh) * var(--g)); top: calc(50% + (var(--mdy) - var(--mh) / 2) * var(--g)); }
+}
+
+/* ===== Блок 3: Веб-дизайн, картинка на весь экран ===== */
+/* Фон-клетка здесь не виден: картинка закрывает весь экран. Затемнение 40% и надпись лежат поверх чистой картинки. */
+.section-cover { --g: calc(100vw / 1920); position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; background: #f5f5f5; }
+.section-cover__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.section-cover::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+.section-cover__title { position: absolute; z-index: 1; left: 50%; top: calc(50% - 32 * var(--g)); transform: translateX(-50%); margin: 0;
+  font-size: calc(60 * var(--g)); font-weight: 600; letter-spacing: -.02em; line-height: 1.06; text-transform: uppercase; text-align: center; white-space: nowrap; color: #fff; }
+
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .section-cover { --g: calc(100vw / 393); }
+  .section-cover__img { object-position: 25% 50%; }
+  .section-cover__title { top: calc(50% - 22 * var(--g)); font-size: calc(36 * var(--g)); line-height: normal; }
+}
+
+/* Блок 9: та же схема, своё кадрирование. Десктоп: показываем нижнюю часть ноутбука, как в макете. */
+.section-cover--graphic .section-cover__img { object-position: 50% 40%; }
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .section-cover--graphic .section-cover__img { object-position: 62% 50%; }
+  .section-cover--graphic .section-cover__title { top: calc(50% - 44 * var(--g)); width: calc(291 * var(--g)); white-space: normal; }
+}
+
+/* ===== Слайдер (общий для блоков с кейсами) ===== */
+.slider { position: relative; overflow: hidden; }
+.slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.slider__slide.is-active { opacity: 1; z-index: 1; }
+.slider__slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slider__arrow { position: absolute; z-index: 2; top: 50%; width: 44px; height: 44px; margin: 0; padding: 10px; transform: translateY(-50%);
+  border: 0; background: transparent; color: #fff; opacity: .55; cursor: pointer; transition: opacity .2s; filter: drop-shadow(0 0 4px rgba(0,0,0,.25)); }
+.slider__arrow:hover, .slider__arrow:focus-visible { opacity: .95; }
+.slider__arrow:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.slider__arrow svg { display: block; width: 100%; height: 100%; }
+.slider__arrow--prev { left: 12px; }
+.slider__arrow--next { right: 12px; }
+@media (prefers-reduced-motion: reduce) { .slider__slide { transition: none; } }
+
+/* ===== Блок 4: Кейс «Сайт для строительной компании» ===== */
+/* Левая белая панель с текстом, справа слайдер. Всё масштабируется как первый блок. */
+.case { --c: min(var(--uw), calc((var(--uw) + var(--uh)) / 2), calc(var(--uh) * 1.15)); --sw: min(calc(100svh * 2582 / 2160), 67.24cqw); container-type: inline-size; position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+.case__panel { position: absolute; left: 0; top: 0; bottom: 0; right: var(--sw); padding: calc(46 * var(--c)) calc(40 * var(--c)) max(calc(40 * var(--c)), calc((100svh - var(--sw) * 2160 / 2582) / 2)); display: flex; flex-direction: column; justify-content: space-between; }
+.case__title { width: calc(614 * var(--c)); margin: 0; font-size: calc(60 * var(--c)); font-weight: 600; line-height: 1.06; letter-spacing: -.04em; text-transform: uppercase; color: var(--ink); }
+.case__desc { width: min(calc(var(--dw, 784) * var(--c)), 100%); margin-top: calc(var(--dg, 61) * var(--c)); display: flex; flex-direction: column; gap: calc(var(--dgp, 30) * var(--c)); color: #606060; }
+.case__desc h3 { margin: 0; font-size: calc(26 * var(--c)); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.case__desc p { margin: 0; font-size: calc(var(--df, 20) * var(--c)); font-weight: 400; line-height: var(--dl, 1.4); letter-spacing: -.02em; }
+.case__button { transition: background-color .25s ease; display: flex; align-items: center; justify-content: center; gap: calc(27 * var(--c)); height: calc(80 * var(--c)); background: var(--ink); color: #fff; text-decoration: none; font-size: calc(18 * var(--c)); font-weight: 600; letter-spacing: -.02em; text-transform: uppercase; }
+.case__button svg { width: calc(13 * var(--c)); height: calc(13 * var(--c)); flex: none; }
+/* Картинки не обрезаются: сохраняют своё соотношение сторон (2582×2160) и прижаты к правому краю.
+   Если экран ниже или уже макета, картинка уменьшается целиком, а между ней и текстом остаётся свободное место. */
+.case__slider { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: var(--sw); aspect-ratio: 2582 / 2160; }
+
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .case { --m: calc(100vw / 393); height: auto; overflow: visible; display: flex; flex-direction: column; }
+  .case__panel { display: contents; }
+  .case__text { order: 1; padding: calc(40 * var(--m)) calc(19 * var(--m)) 0; }
+  .case__title { width: calc(345 * var(--m)); font-size: calc(36 * var(--m)); }
+  .case__desc { width: calc(358 * var(--m)); margin-top: calc(29.5 * var(--m)); gap: calc(16 * var(--m)); }
+  .case__desc h3 { font-size: calc(18 * var(--m)); }
+  .case__desc p { font-size: calc(15 * var(--m)); line-height: 1.4; }
+  .case__desc p:first-of-type { width: calc(364 * var(--m)); }
+  .case__slider { order: 2; position: relative; right: auto; top: auto; transform: none; width: 100%; aspect-ratio: auto; height: calc(327 * var(--m)); margin-top: calc(40 * var(--m)); }
+  .case__button { order: 3; height: calc(60 * var(--m)); gap: calc(34 * var(--m)); font-size: calc(15 * var(--m)); }
+  .case__button svg { width: calc(11 * var(--m)); height: calc(11 * var(--m)); }
+  .slider__arrow { width: 36px; height: 36px; padding: 8px; }
+  .slider__arrow--prev { left: 6px; } .slider__arrow--next { right: 6px; }
+}
+
+
+/* ===== Блок 12: Связаться со мной ===== */
+/* Всё считается в пикселях макета 1920×1080 и масштабируется по меньшей стороне экрана. Группа стоит по центру. */
+.contact { --g: min(calc(100vw / 1920), calc(100svh / 1080)); position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+.contact__group { position: absolute; left: calc(50% + (402 - 960) * var(--g)); top: calc(50% + (364 - 540) * var(--g)); width: calc(1122 * var(--g)); height: calc(320 * var(--g)); }
+.contact__title { margin: 0; font-weight: 600; text-transform: uppercase; color: var(--ink); }
+.contact__line { position: absolute; display: block; white-space: nowrap; font-size: calc(129.906 * var(--g)); line-height: normal; letter-spacing: 0; }
+.contact__line--1 { left: calc(-5 * var(--g)); top: calc(19.6 * var(--g)); }
+.contact__line--2 { left: calc(355.5 * var(--g)); top: calc(176.4 * var(--g)); letter-spacing: -.006em; }
+.contact__link { position: absolute; display: block; }
+.contact__link img { display: block; width: 100%; height: auto; }
+.contact__link--wa { left: calc(819.5 * var(--g)); top: 0; width: calc(305 * var(--g)); }
+.contact__link--tg { left: 0; top: calc(192.8 * var(--g)); width: calc(308 * var(--g)); }
+
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .contact { --g: calc(100vw / 393); }
+  .contact__group { left: 0; top: 50%; width: 100%; height: 0; }
+  .contact__line { font-size: calc(51 * var(--g)); line-height: calc(52.8 * var(--g)); left: 0; width: 100%; text-align: center; }
+  .contact__line--1 { left: 0; top: calc(-63.3 * var(--g)); }
+  .contact__line--2 { left: 0; top: calc(-10.5 * var(--g)); }
+  .contact__link--wa { left: calc(50% + 33 * var(--g)); top: calc(-169 * var(--g)); width: calc(149 * var(--g)); }
+  .contact__link--tg { left: calc(50% - 181.3 * var(--g)); top: calc(68.1 * var(--g)); width: calc(157 * var(--g)); transform: rotate(-8deg); }
+}
+
+
+/* ===== Анимация: экран загрузки и появление первого блока ===== */
+/* Всё скрыто только когда включён JavaScript (класс .js), без него сайт показывается сразу готовым. */
+.loader { display: none; }
+.js .loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 52px;
+  background: #fff url("../assets/img/bg-desktop.jpg") center / cover no-repeat; transition: opacity .6s ease, visibility .6s; }
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader__pic { position: relative; width: clamp(72px, 6.12vw, 115px); aspect-ratio: 6 / 5; overflow: hidden; }
+.loader__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.loader__pic img.is-on { display: block; }
+.loader__bar { width: clamp(154px, 15.4vw, 294px); height: 6px; border-radius: 6px; background: rgba(140, 140, 140, .22); overflow: hidden; }
+.loader__fill { display: block; width: 100%; height: 100%; border-radius: 6px; background: #8C8C8C; transform: scaleX(0); transform-origin: 0 50%; }
+html.is-loading, html.is-loading body { overflow: hidden; }
+/* Пока идёт загрузка и первый блок только появляется, всё, что ниже него, скрыто: ничего не может мелькнуть снизу. Снимается в intro.js. */
+html.is-intro .hero ~ * { visibility: hidden; }
+@media (max-width: 599px) { .js .loader { background-image: url("../assets/img/bg-mobile.jpg"); } .loader__pic { width: 120px; } .js .loader { gap: 44px; } .loader__bar { width: 154px; } }
+
+.js .hero__label, .js .hero__contact { opacity: 0; transform: translateY(-28px); }
+.js .hero__years, .js .hero__arrow { opacity: 0; transform: translateY(48px); }
+.js .hero__about { opacity: 0; }
+.js .hero__badge-wrap { opacity: 0; }
+.hero.is-in .hero__label, .hero.is-in .hero__contact, .hero.is-in .hero__years, .hero.is-in .hero__arrow {
+  opacity: 1; transform: none; transition: opacity 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), color .25s ease; }
+.hero.is-about .hero__about { opacity: 1; transition: opacity 1.4s ease; }
+
+/* Бейдж висит на ленте: качается вокруг точки у верхнего края экрана (--pv = расстояние от верха блока бейджа до верха экрана) */
+.hero__badge-wrap { --pv: calc(81 * var(--b)); transform-origin: 55.3% var(--pv); will-change: translate, rotate; }
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) { .hero__badge-wrap { --pv: calc(121 * var(--t)); } }
+@media (max-width: 599px) { .hero__badge-wrap { --pv: calc(105 * var(--u)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .loader { display: none; }
+  .js .hero__label, .js .hero__contact, .js .hero__years, .js .hero__arrow, .js .hero__about { opacity: 1; transform: none; }
+  .js .hero__badge-wrap { opacity: 1; }
+  html.is-loading, html.is-loading body { overflow: visible; }
+}
+
+
+/* ===== Блоки 2 и 3: сцена с прокруткой ===== */
+/* Без JavaScript (или при «уменьшить движение») блоки 2 и 3 просто идут друг за другом, как раньше.
+   С JavaScript сцена закрепляется на экране, а прогресс прокрутки двигает полосу и увеличивает главную картинку. */
+.reveal .gallery__item--project-asset img { object-position: 82% 40.7%; }
+#graphic-design-scene .gallery__item--project-asset img { object-position: 50% 36%; }   /* тот же кадр, что в полосе блока 8 */   /* то же кадрирование, что было в макете */
+/* Два закреплённых слоя, оба средствами самого браузера (sticky), без пересчёта в JS, поэтому ничего не дёргается:
+   1) полоса картинок (strip): закрепляется на высоте --pin от верха экрана (на десктопе 25% экрана, на мобилке 0 = по центру блока);
+   2) крышка (stage): затемнение и заголовок, лежит поверх полосы и закрепляется у верха экрана. */
+.reveal.is-live { position: relative; }
+.reveal.is-live .reveal__strip { position: sticky; top: var(--pin, 0px); height: 100vh; height: 100svh; z-index: 1; overflow-x: clip; }
+.reveal.is-live .reveal__stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-top: -100vh; margin-top: -100svh; z-index: 2; overflow: hidden; pointer-events: none; }
+.reveal.is-live .gallery { position: absolute; inset: 0; height: auto; overflow: visible; }
+.reveal.is-live .gallery__track { position: absolute; inset: 0; will-change: transform; }
+.reveal.is-live .gallery__item--project-asset { z-index: 3; will-change: left, top, width, height; }
+.reveal.is-live .section-cover { position: absolute; inset: 0; height: auto; z-index: 4; background: transparent; pointer-events: none; }
+.reveal.is-live .section-cover picture, .reveal.is-live .section-cover__img { display: none; }
+.reveal.is-live .section-cover::after { opacity: var(--shade, 0); }
+.reveal.is-live .section-cover__title { opacity: var(--title, 0); }
+
+/* Воздух между первым блоком и полосой картинок: на десктопе больше (+15% высоты экрана), на мобилке меньше (−20%) */
+#web-design-scene.is-live { margin-top: calc(100svh * .15); }
+#graphic-design-scene.is-live { margin-top: calc(100svh * .32); }   /* больше пустого фона перед началом увеличения (десктоп) */
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) { #web-design-scene.is-live { margin-top: 0; } #graphic-design-scene.is-live { margin-top: 0; } }
+
+.gallery__item picture { display: block; width: 100%; height: 100%; }
+
+/* Блок 4 наезжает на закреплённый блок 3: поднимается снизу и перекрывает его, пока не встанет на весь экран.
+   Потом блок 4 на время закрепляется, и на него так же наезжает блок 5, потом 6 и 7. Фон у наезжающих блоков тот же, что у страницы, и закреплён. */
+.reveal.is-live[data-hold] + .case-stack { margin-top: -100svh; position: relative; z-index: 5; }
+.case-stack > .case { background: #fff url("../assets/img/bg-desktop.jpg") center / cover fixed; }
+@media (prefers-reduced-motion: no-preference) {   /* у тех, кто отключил анимацию, блоки просто идут друг за другом */
+  .case-stack > .case { position: sticky; top: 0; }
+  .case-stack > .case + .case { z-index: 2; margin-top: 25svh; }
+}
+/* Наезжает только картинка, текст предыдущего блока стоит на месте. Когда до верхнего края остаётся 20%, текст плавно сменяется
+   на новый. Новый текст лежит копией внутри закреплённого предыдущего блока, поэтому не прыгает; когда блок встал, его настоящий текст
+   занимает то же место (см. scene.js) */
+.case-stack.is-stacked > .case + .case { background: none; overflow: visible; }
+.case-stack.is-stacked > .case + .case > .case__panel:not(.case__panel--next) { background: #fff url("../assets/img/bg-desktop.jpg") center / cover fixed; visibility: hidden; }
+.case-stack.is-stacked > .case.is-docked { background: #fff url("../assets/img/bg-desktop.jpg") center / cover fixed; }
+.case-stack.is-stacked > .case.is-docked > .case__panel:not(.case__panel--next) { visibility: visible; }
+/* меняется только текст; кнопка остаётся на месте без мигания, у неё просто меняется ссылка */
+.case-stack.is-stacked > .case > .case__panel .case__text { transition: opacity .45s ease; }
+.case-stack.is-stacked > .case > .case__panel--next { pointer-events: none; }
+.case-stack.is-stacked > .case > .case__panel--next .case__text { opacity: 0; }
+.case-stack.is-stacked > .case > .case__panel--next .case__button { visibility: hidden; }
+.case-stack.is-stacked > .case.is-next-on > .case__panel:not(.case__panel--next) .case__text { opacity: 0; }
+.case-stack.is-stacked > .case.is-next-on > .case__panel--next .case__text { opacity: 1; }
+/* последний кейс на чуть-чуть задерживается на весь экран, прежде чем уедет */
+.case-stack.is-stacked::after { content: ""; display: block; height: 25svh; }
+.case-stack.is-stacked > .case.is-next-docked > .case__panel--next { display: none; }
+.case-stack:not(.is-stacked) .case__panel--next { display: none; }
+@media (max-width: 599px) { .case-stack > .case { background-image: url("../assets/img/bg-mobile.jpg"); } }
+/* мобильная раскладка: кейсы просто идут друг за другом, между ними чуть больше воздуха */
+@media (max-width: 599px), (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .case-stack > .case { position: relative; }
+  .case + .case, .case-stack > .case + .case { margin-top: calc(20 * var(--m)); }
+  /* Фон-клетка внутри кейса, как у страницы. На телефонах «background-attachment: fixed» не работает (iOS его игнорирует, из-за чего клетка
+     пропадала и оставалась белая подложка). Поэтому клетку рисует закреплённый слой, а clip-path обрезает его по границам кейса. */
+  .case-stack > .case { background: none; clip-path: inset(0); }
+  .case-stack > .case::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: #fff url("../assets/img/bg-desktop.jpg") center / cover no-repeat; }
+}
+@media (max-width: 599px) { .case-stack > .case::before { background-image: url("../assets/img/bg-mobile.jpg"); } }
+
+/* ===== Блок 12: появление ===== */
+/* Блок 11 уезжает вверх и открывает пустой фон: блок 12 закреплён под ним. Потом печатается текст и выскакивают плашки (см. contact.js) */
+.contact-wrap.is-live { position: relative; z-index: 1; margin-top: -100svh; height: 200svh; }
+.contact-wrap.is-live .contact { position: sticky; top: 0; }
+.contact__link { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; will-change: translate; }
+.contact__link img { pointer-events: none; -webkit-user-drag: none; }
+.contact__link.is-drag { cursor: grabbing; z-index: 3; scale: 1.05; }
+.contact-wrap.is-live .contact__link { opacity: 0; scale: .55; transition: opacity .3s ease, scale .35s ease; }       /* исчезают в обратном порядке: сначала Telegram, потом WhatsApp */
+.contact-wrap.is-live .contact__link--wa { transition-delay: .12s; }
+.contact-wrap.is-live .contact.is-in .contact__link { opacity: 1; scale: 1; transition: opacity .35s ease, scale .8s cubic-bezier(.34, 1.56, .64, 1); transition-delay: 0s; }
+.contact-wrap.is-live .contact.is-in .contact__link--tg { transition-delay: .18s; }
+.contact-wrap.is-live .contact.is-in .contact__link.is-drag { scale: 1.05; transition-delay: 0s; transition: scale .2s ease; }
+
+/* Бейдж не должен перехватывать клики: под ним ссылка «связаться со мной» */
+.hero__badge-wrap, .hero__badge { pointer-events: none; }
+.hero__contact { z-index: 5; }   /* ссылка выше бейджа по слоям */
+
+/* Наведение мышкой: ссылка в шапке и кнопки кейсов становятся розовыми (как плашки Telegram и WhatsApp), а плашки контактов тёмными */
+.contact__img-hover { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .25s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__contact:hover { color: #E48DAC; }
+  .case__button:hover { background: #E48DAC; }
+  .contact__link:hover .contact__img-hover, .contact__link.is-drag .contact__img-hover { opacity: 1; }
+}
+.contact__link:focus-visible .contact__img-hover { opacity: 1; }
+.hero__contact:focus-visible { color: #E48DAC; }
+.case__button:focus-visible { background: #E48DAC; }
+
+/* Стрелка наверх в правом нижнем углу последнего блока: цвет и размер как у стрелки на первом экране, поворот вверх */
+.contact__up { position: absolute; right: 40px; bottom: 40px; z-index: 2; width: calc(21.36 * var(--u)); height: calc(21.36 * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; transition: translate .25s ease, opacity .5s ease; }
+.contact__up img { display: block; width: 100%; height: 100%; transform: rotate(-135deg); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .contact__up:hover { translate: 0 -4px; } }
+.contact__up:focus-visible { outline: 2px solid #CBCBCB; outline-offset: 6px; }
+.contact-wrap.is-live .contact__up { opacity: 0; pointer-events: none; }
+.contact-wrap.is-live .contact.is-in .contact__up { opacity: 1; pointer-events: auto; transition-delay: .3s; }
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) { .contact__up { right: 32px; bottom: 32px; width: calc(20 * var(--t)); height: calc(20 * var(--t)); } }
+@media (max-width: 599px) { .contact__up { right: calc(20.6 * var(--u)); bottom: calc(18.6 * var(--u)); width: calc(13.36 * var(--u)); height: calc(13.36 * var(--u)); } }
